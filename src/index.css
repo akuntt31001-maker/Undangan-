@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-arabic: "Amiri", "Traditional Arabic", serif;
+
+  --color-emerald-royal: #0C3B28;
+  --color-emerald-deep: #07261A;
+  --color-emerald-soft: #16543B;
+  --color-gold-antique: #9C7830;
+  --color-gold-warm: #C5A04E;
+  --color-gold-light: #E2C98A;
+  --color-ivory: #FAF8F3;
+  --color-ink: #13261E;
+  --color-ink-muted: #3F544A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #0B2E20;
+    color: #13261E;
+  }
+
+  body {
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+/* Subtle Islamic geometric lattice overlay for white inner canvas */
+.islamic-lattice-bg {
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230C3B28' stroke-opacity='0.045' stroke-width='0.9'%3E%3Cpath d='M36 4 L44 20 L60 12 L52 28 L68 36 L52 44 L60 60 L44 52 L36 68 L28 52 L12 60 L20 44 L4 36 L20 28 L12 12 L28 20 Z'/%3E%3Ccircle cx='36' cy='36' r='10' stroke='%23B58E3E' stroke-opacity='0.055'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
+}
+
+/* Subtle outer dark emerald silk backdrop */
+.emerald-backdrop-pattern {
+  background-color: #08291C;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(21, 83, 57, 0.55) 0%, rgba(8, 41, 28, 0.96) 68%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C5A04E' stroke-opacity='0.07' stroke-width='0.8'%3E%3Cpolygon points='30,2 38,22 58,30 38,38 30,58 22,38 2,30 22,22'/%3E%3Crect x='20' y='20' width='20' height='20' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Compositor-only entrance animations */
+@keyframes ornamentEnterTL {
+  0% {
+    opacity: 0;
+    transform: translate3d(-24px, -20px, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ornamentEnterTR {
+  0% {
+    opacity: 0;
+    transform: translate3d(24px, -20px, 0) scaleX(-1) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleX(-1) scale(1);
+  }
+}
+
+@keyframes ornamentFloatLeft {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 3px, 0) rotate(0.4deg);
+  }
+}
+
+@keyframes ornamentFloatRight {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scaleX(-1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 3px, 0) scaleX(-1) rotate(-0.4deg);
+  }
+}
+
+@keyframes cornerReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+}
+
+@keyframes riseReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes logoReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes goldSweep {
+  0% {
+    transform: translate3d(-110%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes cardOpenFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.anim-ornament-tl {
+  animation:
+    ornamentEnterTL 850ms cubic-bezier(0.16, 1, 0.3, 1) both,
+    ornamentFloatLeft 7.5s ease-in-out 900ms infinite;
+  transform-origin: top left;
+}
+
+.anim-ornament-tr {
+  animation:
+    ornamentEnterTR 850ms cubic-bezier(0.16, 1, 0.3, 1) both,
+    ornamentFloatRight 7.5s ease-in-out 900ms infinite;
+  transform-origin: top right;
+}
+
+.anim-corner-svg {
+  animation: cornerReveal 700ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+}
+
+.anim-logo {
+  animation: logoReveal 750ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+.anim-page {
+  animation: cardOpenFade 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-rise-1 {
+  animation: riseReveal 620ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both;
+}
+
+.anim-rise-2 {
+  animation: riseReveal 640ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+}
+
+.anim-rise-3 {
+  animation: riseReveal 660ms cubic-bezier(0.16, 1, 0.3, 1) 290ms both;
+}
+
+.anim-rise-4 {
+  animation: riseReveal 680ms cubic-bezier(0.16, 1, 0.3, 1) 380ms both;
+}
+
+.gold-shimmer-once::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(226, 201, 138, 0.28) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: goldSweep 1400ms cubic-bezier(0.16, 1, 0.3, 1) 260ms 1 both;
+}
+
+.logo-multiply {
+  mix-blend-mode: multiply;
+}
+
+/* Safe area bottom spacing for modern Android/iOS browsers */
+.pb-nav-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-ornament-tl,
+  .anim-ornament-tr,
+  .anim-corner-svg,
+  .anim-logo,
+  .anim-page,
+  .anim-rise-1,
+  .anim-rise-2,
+  .anim-rise-3,
+  .anim-rise-4,
+  .gold-shimmer-once::after {
+    animation: none !important;
+  }
+}
