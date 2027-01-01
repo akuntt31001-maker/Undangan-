@@ -55,7 +55,7 @@ export function OfficialLogo({
 }) {
   const dimensions =
     size === 'lg'
-      ? 'w-20 h-20 sm:w-24 sm:h-24 p-2'
+      ? 'w-[68px] h-[68px] sm:w-24 sm:h-24 p-1.5 sm:p-2'
       : size === 'md'
       ? 'w-16 h-16 sm:w-20 sm:h-20 p-1.5'
       : size === 'sm'
@@ -104,6 +104,11 @@ export function OrnamentFrame({
         referrerPolicy="no-referrer"
         className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover z-0 anim-bg-pattern"
       />
+      {/* Gentle white veil so typography stays crisp and legible over the pattern */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-white/30 z-[0]"
+      />
 
       {/* Inner double antique-gold hairline border */}
       <div
@@ -134,7 +139,13 @@ export function OrnamentFrame({
       />
 
       {/* Main Content Container */}
-      <div className="relative z-10 px-4 sm:px-10 md:px-14 pt-16 sm:pt-20 md:pt-24 pb-20 sm:pb-24 md:pb-28">
+      <div
+        className={`relative z-10 px-5 sm:px-10 md:px-14 pt-[92px] min-[390px]:pt-[102px] sm:pt-[138px] md:pt-[152px] ${
+          isOpening
+            ? 'pb-[72px] sm:pb-[92px] md:pb-[104px]'
+            : 'pb-[86px] sm:pb-[108px] md:pb-[122px]'
+        }`}
+      >
         {showHeaderLogo && (
           <div className="mb-3 sm:mb-4 flex items-center justify-center gap-2.5 anim-logo">
             <OfficialLogo size="sm" />
