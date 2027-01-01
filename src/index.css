@@ -53,11 +53,11 @@
     url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C5A04E' stroke-opacity='0.07' stroke-width='0.8'%3E%3Cpolygon points='30,2 38,22 58,30 38,38 30,58 22,38 2,30 22,22'/%3E%3Crect x='20' y='20' width='20' height='20' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Compositor-only entrance animations */
-@keyframes ornamentEnterTL {
+/* Compositor-only entrance & ambient animations */
+@keyframes frameEnterTop {
   0% {
     opacity: 0;
-    transform: translate3d(-24px, -20px, 0) scale(0.92);
+    transform: translate3d(0, -28px, 0) scale(1.02);
   }
   100% {
     opacity: 1;
@@ -65,43 +65,43 @@
   }
 }
 
-@keyframes ornamentEnterTR {
+@keyframes frameLanternBreath {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+@keyframes frameEnterBottom {
   0% {
     opacity: 0;
-    transform: translate3d(24px, -20px, 0) scaleX(-1) scale(0.92);
+    transform: translate3d(0, 26px, 0) scale(1.015);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scaleX(-1) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
-@keyframes ornamentFloatLeft {
+@keyframes frameBottomFloat {
   0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, 3px, 0) rotate(0.4deg);
+    transform: translate3d(0, -3px, 0);
   }
 }
 
-@keyframes ornamentFloatRight {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scaleX(-1) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(0, 3px, 0) scaleX(-1) rotate(-0.4deg);
-  }
-}
-
-@keyframes cornerReveal {
+@keyframes bgPatternDrift {
   0% {
-    opacity: 0;
-    transform: scale(0.88);
+    opacity: 0.78;
+    transform: scale(1);
   }
   100% {
-    opacity: 0.92;
-    transform: scale(1);
+    opacity: 1;
+    transform: scale(1.035);
   }
 }
 
@@ -119,24 +119,55 @@
 @keyframes logoReveal {
   0% {
     opacity: 0;
-    transform: scale(0.9);
+    transform: scale(0.88) translate3d(0, 6px, 0);
   }
   100% {
     opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes logoGentlePulse {
+  0%, 100% {
     transform: scale(1);
+  }
+  50% {
+    transform: scale(1.028);
+  }
+}
+
+@keyframes sigReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes dividerReveal {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.75);
+  }
+  100% {
+    opacity: 0.92;
+    transform: scaleX(1);
   }
 }
 
 @keyframes goldSweep {
   0% {
-    transform: translate3d(-110%, 0, 0) skewX(-18deg);
+    transform: translate3d(-115%, 0, 0) skewX(-18deg);
     opacity: 0;
   }
   30% {
-    opacity: 0.55;
+    opacity: 0.5;
   }
   100% {
-    transform: translate3d(220%, 0, 0) skewX(-18deg);
+    transform: translate3d(230%, 0, 0) skewX(-18deg);
     opacity: 0;
   }
 }
@@ -152,46 +183,66 @@
   }
 }
 
-.anim-ornament-tl {
+.anim-frame-top {
   animation:
-    ornamentEnterTL 850ms cubic-bezier(0.16, 1, 0.3, 1) both,
-    ornamentFloatLeft 7.5s ease-in-out 900ms infinite;
-  transform-origin: top left;
+    frameEnterTop 900ms cubic-bezier(0.16, 1, 0.3, 1) both,
+    frameLanternBreath 7.5s ease-in-out 950ms infinite;
+  transform-origin: top center;
 }
 
-.anim-ornament-tr {
+.anim-frame-bottom {
   animation:
-    ornamentEnterTR 850ms cubic-bezier(0.16, 1, 0.3, 1) both,
-    ornamentFloatRight 7.5s ease-in-out 900ms infinite;
-  transform-origin: top right;
+    frameEnterBottom 900ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both,
+    frameBottomFloat 9s ease-in-out 1050ms infinite;
+  transform-origin: bottom center;
 }
 
-.anim-corner-svg {
-  animation: cornerReveal 700ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+.anim-bg-pattern {
+  animation: bgPatternDrift 20s ease-in-out infinite alternate;
+  transform-origin: center center;
 }
 
 .anim-logo {
-  animation: logoReveal 750ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+  animation:
+    logoReveal 750ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both,
+    logoGentlePulse 6.5s ease-in-out 900ms infinite;
 }
 
 .anim-page {
-  animation: cardOpenFade 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: cardOpenFade 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .anim-rise-1 {
-  animation: riseReveal 620ms cubic-bezier(0.16, 1, 0.3, 1) 110ms both;
+  animation: riseReveal 640ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
 }
 
 .anim-rise-2 {
-  animation: riseReveal 640ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+  animation: riseReveal 660ms cubic-bezier(0.16, 1, 0.3, 1) 210ms both;
 }
 
 .anim-rise-3 {
-  animation: riseReveal 660ms cubic-bezier(0.16, 1, 0.3, 1) 290ms both;
+  animation: riseReveal 680ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both;
 }
 
 .anim-rise-4 {
-  animation: riseReveal 680ms cubic-bezier(0.16, 1, 0.3, 1) 380ms both;
+  animation: riseReveal 700ms cubic-bezier(0.16, 1, 0.3, 1) 390ms both;
+}
+
+.anim-divider {
+  animation: dividerReveal 720ms cubic-bezier(0.16, 1, 0.3, 1) 220ms both;
+  transform-origin: center center;
+}
+
+.anim-sig-1 {
+  animation: sigReveal 700ms cubic-bezier(0.16, 1, 0.3, 1) 320ms both;
+}
+
+.anim-sig-2 {
+  animation: sigReveal 700ms cubic-bezier(0.16, 1, 0.3, 1) 440ms both;
+}
+
+.anim-sig-3 {
+  animation: sigReveal 720ms cubic-bezier(0.16, 1, 0.3, 1) 560ms both;
 }
 
 .gold-shimmer-once::after {
@@ -199,6 +250,7 @@
   position: absolute;
   inset: 0;
   width: 45%;
+  z-index: 2;
   pointer-events: none;
   background: linear-gradient(
     90deg,
@@ -206,7 +258,7 @@
     rgba(226, 201, 138, 0.28) 50%,
     rgba(255, 255, 255, 0) 100%
   );
-  animation: goldSweep 1400ms cubic-bezier(0.16, 1, 0.3, 1) 260ms 1 both;
+  animation: goldSweep 1500ms cubic-bezier(0.16, 1, 0.3, 1) 280ms 1 both;
 }
 
 .logo-multiply {
@@ -219,15 +271,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .anim-ornament-tl,
-  .anim-ornament-tr,
-  .anim-corner-svg,
+  .anim-frame-top,
+  .anim-frame-bottom,
+  .anim-bg-pattern,
   .anim-logo,
   .anim-page,
   .anim-rise-1,
   .anim-rise-2,
   .anim-rise-3,
   .anim-rise-4,
+  .anim-divider,
+  .anim-sig-1,
+  .anim-sig-2,
+  .anim-sig-3,
   .gold-shimmer-once::after {
     animation: none !important;
   }

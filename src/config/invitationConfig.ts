@@ -18,7 +18,42 @@ export interface RundownItem {
 
 export const ASSETS = {
   logo: `${import.meta.env.BASE_URL}assets/aistudio/IMG-20261219-WA0000_3e1f2137.jpg`,
-  cornerOrnament: `${import.meta.env.BASE_URL}assets/aistudio/_Pngtree_luxury_green_and_gold_islamic_24735847_49d46a7b.png`,
+} as const;
+
+export const AUDIO = {
+  backgroundMusic: `${import.meta.env.BASE_URL}assets/aistudio/Wedding_of_the_Court-1_866008bd.mp3`,
+} as const;
+
+export const FRAMES = {
+  topLanternMandala: `${import.meta.env.BASE_URL}assets/frames/frame-top-lantern-mandala.png`,
+  bottomEmeraldGold: `${import.meta.env.BASE_URL}assets/frames/frame-bottom-emerald-gold.png`,
+  whiteGeometricBg: `${import.meta.env.BASE_URL}assets/frames/white-geometric-bg.png`,
+} as const;
+
+export const SIGNATURES = {
+  mumtaza: `${import.meta.env.BASE_URL}assets/signatures/ttd-mumtaza.png`,
+  azka: `${import.meta.env.BASE_URL}assets/signatures/ttd-azka.png`,
+  bunyanah: `${import.meta.env.BASE_URL}assets/signatures/ttd-bunyanah.png`,
+} as const;
+
+export const ORNAMENTS = {
+  goldCrestTop: `${import.meta.env.BASE_URL}assets/ornaments/gold-crest-top.png`,
+  goldCrestBottom: `${import.meta.env.BASE_URL}assets/ornaments/gold-crest-bottom.png`,
+  borderLatticeCorner: `${import.meta.env.BASE_URL}assets/ornaments/border-lattice-corner.png`,
+  cornerBannerTealGold: `${import.meta.env.BASE_URL}assets/ornaments/corner-banner-teal-gold.png`,
+  cornerBracketThin: `${import.meta.env.BASE_URL}assets/ornaments/corner-bracket-thin.png`,
+  cornerFloralAccent: `${import.meta.env.BASE_URL}assets/ornaments/corner-floral-accent.png`,
+  cornerGeometricLbar: `${import.meta.env.BASE_URL}assets/ornaments/corner-geometric-lbar.png`,
+  cornerLaceLeft: `${import.meta.env.BASE_URL}assets/ornaments/corner-lace-left.png`,
+  cornerLayeredDark: `${import.meta.env.BASE_URL}assets/ornaments/corner-layered-dark.png`,
+  dividerArchTealGold: `${import.meta.env.BASE_URL}assets/ornaments/divider-arch-teal-gold.png`,
+  dividerDiamondThin: `${import.meta.env.BASE_URL}assets/ornaments/divider-diamond-thin.png`,
+  dividerFloralDark: `${import.meta.env.BASE_URL}assets/ornaments/divider-floral-dark.png`,
+  dividerGoldDiamond: `${import.meta.env.BASE_URL}assets/ornaments/divider-gold-diamond.png`,
+  dividerHangingScallop: `${import.meta.env.BASE_URL}assets/ornaments/divider-hanging-scallop.png`,
+  dividerMedallionOrnate: `${import.meta.env.BASE_URL}assets/ornaments/divider-medallion-ornate.png`,
+  dividerStarDark: `${import.meta.env.BASE_URL}assets/ornaments/divider-star-dark.png`,
+  frameTopBracket: `${import.meta.env.BASE_URL}assets/ornaments/frame-top-bracket.png`,
 } as const;
 
 export const EVENT_INFO = {
@@ -39,9 +74,8 @@ export const EVENT_INFO = {
   isoDateTime: '2027-01-25T20:00:00+07:00',
   mapsQuery:
     'Pondok Pesantren Assalimiyyah, Jl. KH. Salimi, Cambahan, Nogotirto, Gamping, Sleman, D.I. Yogyakarta',
-  // Configurable via VITE_RSVP_WHATSAPP_NUMBER env var or panitia config modal (intentionally empty — never use fake number)
-  defaultWhatsappNumber:
-    (import.meta.env.VITE_RSVP_WHATSAPP_NUMBER as string | undefined)?.trim() || '',
+  // Nomor WhatsApp resmi panitia (paten)
+  defaultWhatsappNumber: '628388107040',
 } as const;
 
 export const RUNDOWN_ITEMS: RundownItem[] = [
@@ -75,7 +109,6 @@ export const RUNDOWN_ITEMS: RundownItem[] = [
     number: 6,
     title: 'Sholawat',
     subtitle: 'oleh Grup Hadroh As-Salimiyyah',
-    highlight: true,
     icon: 'hadroh',
   },
   {
@@ -94,11 +127,11 @@ export const RUNDOWN_ITEMS: RundownItem[] = [
 
 export const COMMITTEE = {
   ketua: {
-    name: "Muhammad Syifa'un Nada",
+    name: 'Muhammad Mumtaza Humam',
     role: 'Ketua Pelaksana',
   },
   sekretaris: {
-    name: 'M. Azka Masulin',
+    name: 'Muhammad Azka Masulin',
     role: 'Sekretaris',
   },
   pengasuh: {
@@ -106,25 +139,6 @@ export const COMMITTEE = {
     role: 'Pengasuh API PP. Assalimiyyah',
   },
 } as const;
-
-export const STORAGE_KEYS = {
-  rsvpWhatsapp: 'assalimiyyah_38_rsvp_wa',
-} as const;
-
-/**
- * Normalize Indonesian phone number to WhatsApp wa.me format (digits starting with 62).
- */
-export function normalizeWhatsappNumber(input: string): string {
-  const digits = input.replace(/\D/g, '');
-  if (!digits) return '';
-  if (digits.startsWith('0')) {
-    return '62' + digits.slice(1);
-  }
-  if (digits.startsWith('8')) {
-    return '62' + digits;
-  }
-  return digits;
-}
 
 /**
  * Read guest name from URL query parameter (?to=, ?kepada=, or ?nama=).

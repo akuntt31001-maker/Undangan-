@@ -1,14 +1,20 @@
 import { useEffect, useState } from 'react';
-import { Calendar, CalendarPlus, Clock, MapPin } from 'lucide-react';
+import {
+  Calendar,
+  CalendarPlus,
+  Clock,
+  MapPin,
+  MessageSquareHeart,
+} from 'lucide-react';
 import {
   downloadIcsCalendar,
   EVENT_INFO,
+  ORNAMENTS,
   type SectionId,
 } from '../../config/invitationConfig';
 import {
-  CrestFlourish,
-  GoldDivider,
   OrnamentFrame,
+  OrnamentGraphic,
 } from '../OrnamentFrame';
 
 interface AcaraSectionProps {
@@ -63,48 +69,48 @@ export function AcaraSection({ onNavigate }: AcaraSectionProps) {
   return (
     <OrnamentFrame pageKey="acara">
       <div className="max-w-2xl mx-auto text-center flex flex-col items-center">
-        <div className="anim-rise-1 mb-2">
-          <CrestFlourish />
-        </div>
 
-        <p className="anim-rise-1 text-xs font-semibold tracking-[0.22em] text-[#9C7830]">
+        <p className="anim-rise-1 text-[10.5px] font-semibold tracking-[0.22em] text-[#9C7830]">
           WAKTU &amp; TEMPAT
         </p>
-        <h2 className="anim-rise-1 mt-1.5 font-display text-2xl sm:text-3xl md:text-4xl font-bold text-[#0C3B28] leading-[1.2] [text-wrap:balance]">
+        <h2 className="anim-rise-1 mt-0.5 font-display text-xl sm:text-3xl font-bold text-[#0C3B28] leading-tight [text-wrap:balance]">
           {EVENT_INFO.title}
         </h2>
 
-        <GoldDivider className="anim-rise-2 my-5" />
+        <OrnamentGraphic
+          src={ORNAMENTS.dividerStarDark}
+          className="anim-rise-2 my-2.5 w-full max-w-[240px] sm:max-w-[300px]"
+        />
 
-        {/* Live Automatic Countdown */}
-        <div className="anim-rise-2 w-full max-w-lg mb-7">
+        {/* Compact Live Automatic Countdown */}
+        <div className="anim-rise-2 w-full max-w-md mb-4">
           {remaining.isStarted ? (
-            <div className="rounded-2xl bg-[#0C3B28] text-white px-6 py-5 border border-[#C5A04E]/70">
-              <p className="font-display text-2xl font-bold text-[#E2C98A]">
+            <div className="rounded-xl bg-[#0C3B28] text-white px-4 py-3.5 border border-[#C5A04E]/70">
+              <p className="font-display text-xl font-bold text-[#E2C98A]">
                 Alhamdulillah, Acara Sedang Berlangsung / Telah Dilaksanakan
               </p>
-              <p className="mt-1 text-sm text-white/85">
+              <p className="mt-0.5 text-xs text-white/85">
                 {EVENT_INFO.dayText}, {EVENT_INFO.dateText}
               </p>
             </div>
           ) : (
             <>
-              <p className="text-xs font-medium tracking-[0.14em] text-[#6D6249] mb-3">
+              <p className="text-[11px] font-medium tracking-[0.12em] text-[#6D6249] mb-2">
                 Menuju Pelaksanaan Acara
               </p>
               <div
                 aria-label="Hitung mundur menuju acara"
-                className="grid grid-cols-4 gap-2.5 sm:gap-4"
+                className="grid grid-cols-4 gap-2 sm:gap-3"
               >
                 {countdownUnits.map((unit) => (
                   <div
                     key={unit.label}
-                    className="rounded-xl bg-[#0C3B28] text-white border border-[#C5A04E]/60 py-3.5 sm:py-4 px-1.5 shadow-[0_10px_22px_-12px_rgba(12,59,40,0.45)]"
+                    className="rounded-xl bg-[#0C3B28] text-white border border-[#C5A04E]/60 py-2.5 sm:py-3 px-1 shadow-sm"
                   >
-                    <div className="font-display text-3xl sm:text-4xl font-bold leading-none tabular-nums text-[#F4E3B2]">
+                    <div className="font-display text-2xl sm:text-3xl font-bold leading-none tabular-nums text-[#F4E3B2]">
                       {unit.value}
                     </div>
-                    <div className="mt-1.5 text-[11px] sm:text-xs font-medium text-white/80 tracking-wider">
+                    <div className="mt-1 text-[10px] sm:text-[11px] font-medium text-white/80">
                       {unit.label}
                     </div>
                   </div>
@@ -114,61 +120,93 @@ export function AcaraSection({ onNavigate }: AcaraSectionProps) {
           )}
         </div>
 
-        {/* Two-column Event Schedule & Venue Detail on pure white/ivory surface */}
-        <div className="anim-rise-3 w-full grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 text-center">
-          <div className="rounded-2xl bg-[#FAF8F3] border border-[#C5A04E]/50 px-6 py-6 flex flex-col items-center justify-center">
-            <div className="w-11 h-11 rounded-full bg-[#0C3B28] text-[#E2C98A] flex items-center justify-center mb-3.5">
-              <Calendar className="w-5 h-5" />
+        <OrnamentGraphic
+          src={ORNAMENTS.dividerDiamondThin}
+          className="anim-rise-3 -mt-1.5 mb-2.5 w-full max-w-[215px] sm:max-w-[270px] opacity-80"
+        />
+
+        {/* Compact 2-Column Schedule & Venue Cards */}
+        <div className="anim-rise-3 w-full grid grid-cols-1 sm:grid-cols-2 gap-3 text-center">
+          <div className="relative overflow-hidden rounded-xl bg-[#FAF8F3] border border-[#C5A04E]/50 px-4 py-4 flex flex-col items-center">
+            <img
+              src={ORNAMENTS.cornerBannerTealGold}
+              alt=""
+              aria-hidden="true"
+              referrerPolicy="no-referrer"
+              className="pointer-events-none select-none absolute top-0 left-0 w-24 sm:w-28 h-auto opacity-30"
+            />
+            <div className="relative z-10 flex flex-col items-center">
+            <div className="w-9 h-9 rounded-full bg-[#0C3B28] text-[#E2C98A] flex items-center justify-center mb-2">
+              <Calendar className="w-4 h-4" />
             </div>
-            <h3 className="font-display text-lg font-bold tracking-wider text-[#9C7830]">
+            <h3 className="text-[11px] font-bold tracking-[0.16em] text-[#9C7830]">
               JADWAL ACARA
             </h3>
-            <p className="mt-2.5 font-display text-xl sm:text-2xl font-bold text-[#0C3B28]">
+            <p className="mt-1 font-display text-xl font-bold text-[#0C3B28] leading-snug">
               {EVENT_INFO.dayText}
             </p>
-            <p className="mt-1 text-sm sm:text-[15px] font-medium text-[#13261E] tabular-nums">
+            <p className="text-xs sm:text-[13px] font-medium text-[#13261E] tabular-nums">
               {EVENT_INFO.dateText}
             </p>
-            <div className="mt-3 pt-3 border-t border-[#C5A04E]/35 w-full flex items-center justify-center gap-1.5 text-sm text-[#3F544A]">
-              <Clock className="w-4 h-4 text-[#9C7830] shrink-0" />
-              <span className="tabular-nums">{EVENT_INFO.timeText}</span>
+            <p className="mt-1.5 inline-flex items-center gap-1 text-xs text-[#3F544A] tabular-nums">
+              <Clock className="w-3.5 h-3.5 text-[#9C7830]" />
+              <span>{EVENT_INFO.timeText}</span>
+            </p>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#FAF8F3] border border-[#C5A04E]/50 px-6 py-6 flex flex-col items-center justify-center">
-            <div className="w-11 h-11 rounded-full bg-[#0C3B28] text-[#E2C98A] flex items-center justify-center mb-3.5">
-              <MapPin className="w-5 h-5" />
+          <div className="relative overflow-hidden rounded-xl bg-[#FAF8F3] border border-[#C5A04E]/50 px-4 py-4 flex flex-col items-center">
+            <img
+              src={ORNAMENTS.cornerBannerTealGold}
+              alt=""
+              aria-hidden="true"
+              referrerPolicy="no-referrer"
+              className="pointer-events-none select-none absolute top-0 right-0 w-24 sm:w-28 h-auto -scale-x-100 opacity-30"
+            />
+            <div className="relative z-10 flex flex-col items-center">
+            <div className="w-9 h-9 rounded-full bg-[#0C3B28] text-[#E2C98A] flex items-center justify-center mb-2">
+              <MapPin className="w-4 h-4" />
             </div>
-            <h3 className="font-display text-lg font-bold tracking-wider text-[#9C7830]">
+            <h3 className="text-[11px] font-bold tracking-[0.16em] text-[#9C7830]">
               LOKASI ACARA
             </h3>
-            <p className="mt-2.5 font-display text-xl sm:text-2xl font-bold text-[#0C3B28] leading-snug">
+            <p className="mt-1 font-display text-xl font-bold text-[#0C3B28] leading-snug">
               {EVENT_INFO.venueLine1}
             </p>
-            <p className="mt-1.5 text-sm sm:text-[15px] text-[#3F544A] leading-relaxed">
+            <p className="mt-0.5 text-xs sm:text-[13px] text-[#3F544A] leading-snug">
               {EVENT_INFO.venueLine2}
             </p>
+            </div>
           </div>
         </div>
 
         {/* Action Buttons */}
-        <div className="anim-rise-4 mt-7 flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
+        <div className="anim-rise-4 mt-4 w-full flex flex-wrap items-center justify-center gap-2">
           <button
             type="button"
             onClick={downloadIcsCalendar}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full bg-[#0C3B28] text-white text-sm font-semibold border border-[#C5A04E]/75 hover:bg-[#14543A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A04E] whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-5 py-2 rounded-full bg-[#0C3B28] text-white text-xs sm:text-sm font-semibold border border-[#C5A04E]/75 hover:bg-[#14543A] transition-colors whitespace-nowrap cursor-pointer"
           >
             <CalendarPlus className="w-4 h-4 text-[#E2C98A]" />
-            <span>Simpan ke Kalender</span>
+            <span>Simpan Kalender</span>
           </button>
 
           <button
             type="button"
             onClick={() => onNavigate('maps')}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full bg-white text-[#0C3B28] text-sm font-semibold border border-[#0C3B28]/30 hover:border-[#0C3B28] hover:bg-[#FAF8F3] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A04E] whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 rounded-full bg-white text-[#0C3B28] text-xs sm:text-sm font-semibold border border-[#0C3B28]/25 hover:border-[#C5A04E] hover:bg-[#FAF8F3] transition-colors whitespace-nowrap cursor-pointer"
           >
             <MapPin className="w-4 h-4 text-[#9C7830]" />
-            <span>Lihat Peta Lokasi</span>
+            <span>Peta</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('rsvp')}
+            className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 rounded-full bg-[#FAF8F3] text-[#0C3B28] text-xs sm:text-sm font-semibold border border-[#C5A04E]/70 hover:bg-[#F2ECE0] transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <MessageSquareHeart className="w-4 h-4 text-[#9C7830]" />
+            <span>RSVP</span>
           </button>
         </div>
       </div>

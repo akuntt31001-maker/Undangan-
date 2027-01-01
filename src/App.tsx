@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AudioControls } from './components/AudioControls';
 import { BottomNav } from './components/BottomNav';
+import { ScrollToTop } from './components/ScrollToTop';
 import { AcaraSection } from './components/sections/AcaraSection';
 import { MapsSection } from './components/sections/MapsSection';
 import { OpeningSection } from './components/sections/OpeningSection';
@@ -98,6 +99,7 @@ export default function App() {
             guestName={guestName}
             hasOpened={hasOpened}
             onOpenInvitation={handleOpenInvitation}
+            onNavigate={navigateTo}
           />
         );
       case 'salam':
@@ -118,7 +120,7 @@ export default function App() {
   return (
     <div className="min-h-dvh emerald-backdrop-pattern relative flex flex-col">
       {mapsQuotaExceeded && (
-        <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
+        <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2 text-xs text-center sticky top-0 z-50 shadow-sm">
           <span>
             Google Maps Platform quota reached. If you are the app owner, visit{' '}
             <a
@@ -134,19 +136,24 @@ export default function App() {
         </div>
       )}
 
-      {/* Floating Audio & Share Controls */}
+      {/* Floating Audio, Share & Quick RSVP Controls */}
       <AudioControls
         isPlaying={isPlaying}
         isMuted={isMuted}
+        activeSection={activeSection}
         onTogglePlay={handleTogglePlay}
         onToggleMute={handleToggleMute}
+        onQuickRsvp={() => navigateTo('rsvp')}
         guestName={guestName}
       />
 
-      {/* Main Centered White Invitation Sheet */}
-      <main className="flex-1 w-full px-3 sm:px-6 pt-14 sm:pt-16 pb-24 sm:pb-28 flex items-start sm:items-center justify-center">
+      {/* Compact Main Centered White Invitation Sheet */}
+      <main className="flex-1 w-full px-2.5 sm:px-5 pt-12 sm:pt-14 pb-20 sm:pb-22 flex items-start sm:items-center justify-center">
         {renderSection()}
       </main>
+
+      {/* Scroll To Top Button */}
+      <ScrollToTop />
 
       {/* Persistent Responsive Bottom Navigation */}
       <BottomNav activeSection={activeSection} onSelect={navigateTo} />

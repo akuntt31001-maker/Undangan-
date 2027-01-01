@@ -3,17 +3,14 @@ import {
   Check,
   Copy,
   MessageCircle,
-  Settings2,
 } from 'lucide-react';
 import {
   EVENT_INFO,
-  normalizeWhatsappNumber,
-  STORAGE_KEYS,
+  ORNAMENTS,
 } from '../../config/invitationConfig';
 import {
-  CrestFlourish,
-  GoldDivider,
   OrnamentFrame,
+  OrnamentGraphic,
 } from '../OrnamentFrame';
 
 interface RsvpSectionProps {
@@ -22,18 +19,6 @@ interface RsvpSectionProps {
 
 type AttendanceStatus = 'Hadir' | 'InsyaAllah Hadir' | 'Berhalangan';
 
-function loadConfiguredNumber(): string {
-  if (typeof window === 'undefined') return EVENT_INFO.defaultWhatsappNumber;
-  const params = new URLSearchParams(window.location.search);
-  const waFromUrl = params.get('wa');
-  if (waFromUrl) {
-    return normalizeWhatsappNumber(waFromUrl);
-  }
-  const saved = window.localStorage.getItem(STORAGE_KEYS.rsvpWhatsapp) || '';
-  if (saved) return normalizeWhatsappNumber(saved);
-  return normalizeWhatsappNumber(EVENT_INFO.defaultWhatsappNumber);
-}
-
 export function RsvpSection({ guestName }: RsvpSectionProps) {
   const [nameInput, setNameInput] = useState(
     guestName === 'Tamu Undangan' ? '' : guestName
@@ -41,11 +26,6 @@ export function RsvpSection({ guestName }: RsvpSectionProps) {
   const [attendance, setAttendance] = useState<AttendanceStatus>('Hadir');
   const [message, setMessage] = useState('');
   const [copiedMsg, setCopiedMsg] = useState(false);
-
-  const [waNumber, setWaNumber] = useState<string>(loadConfiguredNumber);
-  const [showConfig, setShowConfig] = useState(false);
-  const [configDraft, setConfigDraft] = useState<string>(loadConfiguredNumber);
-  const [configNotice, setConfigNotice] = useState<string | null>(null);
 
   const composedMessage = useMemo(() => {
     const sender = nameInput.trim() || guestName || 'Tamu Undangan';
@@ -59,32 +39,11 @@ export function RsvpSection({ guestName }: RsvpSectionProps) {
       `Konfirmasi Kehadiran: *${attendance}*`,
       `Ucapan / Doa: ${wish}`,
       '',
-      'Terima kasih. Wassalamu\'alaikum Wr. Wb.',
+      "Terima kasih. Wassalamu'alaikum Wr. Wb.",
     ].join('\n');
   }, [attendance, guestName, message, nameInput]);
 
-  const whatsappUrl = waNumber
-    ? `https://wa.me/${waNumber}?text=${encodeURIComponent(composedMessage)}`
-    : '';
-
-  const handleSaveConfig = () => {
-    const normalized = normalizeWhatsappNumber(configDraft);
-    if (!normalized) {
-      setWaNumber('');
-      window.localStorage.removeItem(STORAGE_KEYS.rsvpWhatsapp);
-      setConfigNotice('Nomor WhatsApp panitia dikosongkan.');
-      return;
-    }
-    if (normalized.length < 10) {
-      setConfigNotice('Mohon masukkan nomor WhatsApp aktif yang valid (min. 10 digit).');
-      return;
-    }
-    setWaNumber(normalized);
-    setConfigDraft(normalized);
-    window.localStorage.setItem(STORAGE_KEYS.rsvpWhatsapp, normalized);
-    setConfigNotice('Nomor WhatsApp panitia berhasil disimpan.');
-    setShowConfig(false);
-  };
+  const whatsappUrl = `https://wa.me/${EVENT_INFO.defaultWhatsappNumber}?text=${encodeURIComponent(composedMessage)}`;
 
   const handleCopyMessage = async () => {
     try {
@@ -99,28 +58,40 @@ export function RsvpSection({ guestName }: RsvpSectionProps) {
   return (
     <OrnamentFrame pageKey="rsvp">
       <div className="max-w-xl mx-auto flex flex-col items-center text-center">
-        <div className="anim-rise-1 mb-2">
-          <CrestFlourish />
-        </div>
 
-        <p className="anim-rise-1 text-xs font-semibold tracking-[0.22em] text-[#9C7830]">
+        <p className="anim-rise-1 text-[10.5px] font-semibold tracking-[0.22em] text-[#9C7830] mt-0.5">
           KONFIRMASI KEHADIRAN
         </p>
-        <h2 className="anim-rise-1 mt-1.5 font-display text-3xl sm:text-4xl font-bold text-[#0C3B28]">
+        <h2 className="anim-rise-1 font-display text-2xl sm:text-3xl font-bold text-[#0C3B28]">
           Ucapan &amp; RSVP
         </h2>
-        <p className="anim-rise-2 mt-2 text-xs sm:text-sm text-[#3F544A]">
-          Panitia {EVENT_INFO.title}
-        </p>
 
-        <GoldDivider className="anim-rise-2 my-5" />
+        <OrnamentGraphic
+          src={ORNAMENTS.dividerMedallionOrnate}
+          className="anim-rise-2 my-2 sm:my-2.5 w-full max-w-[215px] sm:max-w-[255px]"
+        />
 
-        {/* Interactive Form for personalized WhatsApp message */}
-        <div className="anim-rise-3 w-full text-left rounded-2xl bg-[#FAF8F3] border border-[#C5A04E]/55 p-5 sm:p-6 space-y-4">
+        {/* Compact Interactive Form */}
+        <div className="relative overflow-hidden anim-rise-3 w-full text-left rounded-2xl bg-[#FAF8F3] border border-[#C5A04E]/55 p-3.5 sm:p-4 pt-5 sm:pt-5 space-y-3">
+          <img
+            src={ORNAMENTS.borderLatticeCorner}
+            alt=""
+            aria-hidden="true"
+            referrerPolicy="no-referrer"
+            className="pointer-events-none select-none absolute top-0 left-0 w-28 sm:w-36 h-auto opacity-25"
+          />
+          <img
+            src={ORNAMENTS.borderLatticeCorner}
+            alt=""
+            aria-hidden="true"
+            referrerPolicy="no-referrer"
+            className="pointer-events-none select-none absolute top-0 right-0 w-28 sm:w-36 h-auto -scale-x-100 opacity-25"
+          />
+          <div className="relative z-10 space-y-3">
           <div>
             <label
               htmlFor="rsvp-name"
-              className="block text-xs font-semibold text-[#0C3B28] mb-1.5"
+              className="block text-[11px] font-semibold text-[#0C3B28] mb-1"
             >
               Nama Lengkap
             </label>
@@ -130,173 +101,96 @@ export function RsvpSection({ guestName }: RsvpSectionProps) {
               value={nameInput}
               onChange={(e) => setNameInput(e.target.value)}
               placeholder="Masukkan nama Bapak/Ibu/Saudara/i"
-              className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-[#0C3B28]/20 text-sm text-[#13261E] placeholder:text-[#6D6249]/65 focus:outline-none focus:ring-2 focus:ring-[#C5A04E] focus:border-[#0C3B28]"
+              className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-white border border-[#0C3B28]/20 text-xs sm:text-sm text-[#13261E] placeholder:text-[#6D6249]/65 focus:outline-none focus:ring-2 focus:ring-[#C5A04E]"
             />
           </div>
 
           <div>
-            <span className="block text-xs font-semibold text-[#0C3B28] mb-2">
+            <span className="block text-[11px] font-semibold text-[#0C3B28] mb-1.5">
               Konfirmasi Kehadiran
             </span>
-            <div className="grid grid-cols-3 gap-2">
-              {(['Hadir', 'InsyaAllah Hadir', 'Berhalangan'] as AttendanceStatus[]).map(
-                (option) => {
-                  const selected = attendance === option;
-                  return (
-                    <button
-                      key={option}
-                      type="button"
-                      onClick={() => setAttendance(option)}
-                      className={`min-h-[42px] px-2 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
-                        selected
-                          ? 'bg-[#0C3B28] text-white border-[#C5A04E]'
-                          : 'bg-white text-[#23382F] border-[#0C3B28]/18 hover:border-[#C5A04E]'
-                      }`}
-                    >
-                      {option}
-                    </button>
-                  );
-                }
-              )}
+            <div className="grid grid-cols-3 gap-1.5">
+              {(
+                ['Hadir', 'InsyaAllah Hadir', 'Berhalangan'] as AttendanceStatus[]
+              ).map((option) => {
+                const selected = attendance === option;
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    onClick={() => setAttendance(option)}
+                    className={`min-h-[38px] px-1.5 py-1.5 rounded-xl text-[11px] font-semibold border transition-colors cursor-pointer ${
+                      selected
+                        ? 'bg-[#0C3B28] text-white border-[#C5A04E]'
+                        : 'bg-white text-[#23382F] border-[#0C3B28]/18 hover:border-[#C5A04E]'
+                    }`}
+                  >
+                    {option}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
           <div>
             <label
               htmlFor="rsvp-message"
-              className="block text-xs font-semibold text-[#0C3B28] mb-1.5"
+              className="block text-[11px] font-semibold text-[#0C3B28] mb-1"
             >
               Ucapan &amp; Doa
             </label>
             <textarea
               id="rsvp-message"
-              rows={3}
+              rows={2}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Tuliskan ucapan atau doa untuk acara Haflah Attasyakur ke-38..."
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#0C3B28]/20 text-sm text-[#13261E] placeholder:text-[#6D6249]/65 focus:outline-none focus:ring-2 focus:ring-[#C5A04E] focus:border-[#0C3B28] resize-none"
+              className="w-full px-3 py-2 rounded-xl bg-white border border-[#0C3B28]/20 text-xs sm:text-sm text-[#13261E] placeholder:text-[#6D6249]/65 focus:outline-none focus:ring-2 focus:ring-[#C5A04E] resize-none"
             />
+          </div>
           </div>
         </div>
 
-        {/* Exact requested instruction copy */}
-        <p className="anim-rise-3 mt-6 text-sm sm:text-[15px] text-[#23382F] leading-relaxed max-w-md">
+        <OrnamentGraphic
+          src={ORNAMENTS.dividerHangingScallop}
+          className="anim-rise-3 mt-2.5 w-full max-w-[225px] sm:max-w-[275px] opacity-90"
+        />
+
+        {/* Exact required instruction copy */}
+        <p className="anim-rise-3 mt-2 text-xs sm:text-sm text-[#23382F] leading-snug max-w-md">
           Tekan tombol di bawah ini untuk mengirim ucapan dan konfirmasi
           kehadiran.
         </p>
 
-        {/* Primary CTA Button */}
-        <div className="anim-rise-4 mt-5 w-full flex flex-col sm:flex-row items-center justify-center gap-3">
-          {waNumber ? (
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[48px] px-7 py-3 rounded-full bg-[#0C3B28] text-white text-sm font-semibold tracking-[0.08em] border border-[#C5A04E]/80 shadow-[0_12px_24px_-10px_rgba(12,59,40,0.45)] hover:bg-[#14543A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A04E] whitespace-nowrap"
-            >
-              <MessageCircle className="w-4 h-4 text-[#E2C98A]" />
-              <span>KIRIM UCAPAN RSVP</span>
-            </a>
-          ) : (
-            <button
-              type="button"
-              onClick={() => {
-                setShowConfig(true);
-                setConfigNotice(
-                  'Nomor WhatsApp resmi panitia belum diatur. Silakan masukkan nomor resmi di bawah ini terlebih dahulu.'
-                );
-              }}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[48px] px-7 py-3 rounded-full bg-[#0C3B28] text-white text-sm font-semibold tracking-[0.08em] border border-[#C5A04E]/80 shadow-[0_12px_24px_-10px_rgba(12,59,40,0.45)] hover:bg-[#14543A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A04E] whitespace-nowrap cursor-pointer"
-            >
-              <MessageCircle className="w-4 h-4 text-[#E2C98A]" />
-              <span>KIRIM UCAPAN RSVP</span>
-            </button>
-          )}
+        {/* Primary CTA Buttons */}
+        <div className="anim-rise-4 mt-3 w-full flex flex-wrap items-center justify-center gap-2">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full bg-[#0C3B28] text-white text-xs sm:text-sm font-semibold tracking-[0.06em] border border-[#C5A04E]/80 shadow-md hover:bg-[#14543A] transition-colors whitespace-nowrap"
+          >
+            <MessageCircle className="w-4 h-4 text-[#E2C98A]" />
+            <span>KIRIM UCAPAN RSVP</span>
+          </a>
 
           <button
             type="button"
             onClick={handleCopyMessage}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-full bg-white text-[#0C3B28] text-sm font-medium border border-[#0C3B28]/25 hover:border-[#C5A04E] hover:bg-[#FAF8F3] transition-colors whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-white text-[#0C3B28] text-xs font-semibold border border-[#0C3B28]/25 hover:border-[#C5A04E] hover:bg-[#FAF8F3] transition-colors whitespace-nowrap cursor-pointer"
           >
             {copiedMsg ? (
               <>
-                <Check className="w-4 h-4 text-[#0C3B28]" />
-                <span>Pesan Tersalin</span>
+                <Check className="w-3.5 h-3.5 text-[#0C3B28]" />
+                <span>Tersalin</span>
               </>
             ) : (
               <>
-                <Copy className="w-4 h-4 text-[#9C7830]" />
+                <Copy className="w-3.5 h-3.5 text-[#9C7830]" />
                 <span>Salin Pesan</span>
               </>
             )}
           </button>
-        </div>
-
-        {/* Configurable Panitia WhatsApp Number Toggle */}
-        <div className="anim-rise-4 mt-6 w-full max-w-md">
-          <button
-            type="button"
-            onClick={() => {
-              setShowConfig((prev) => !prev);
-              setConfigNotice(null);
-            }}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6D6249] hover:text-[#0C3B28] transition-colors cursor-pointer"
-          >
-            <Settings2 className="w-3.5 h-3.5" />
-            <span>
-              {waNumber
-                ? 'Ubah Nomor WhatsApp Panitia'
-                : 'Konfigurasi Nomor WhatsApp Panitia'}
-            </span>
-          </button>
-
-          {configNotice && !showConfig && (
-            <p className="mt-2 text-xs text-[#0C3B28]">{configNotice}</p>
-          )}
-
-          {showConfig && (
-            <div className="mt-3 rounded-xl bg-white border border-[#C5A04E]/60 p-4 text-left space-y-2.5 shadow-sm">
-              <label
-                htmlFor="wa-config"
-                className="block text-xs font-semibold text-[#0C3B28]"
-              >
-                Nomor WhatsApp Resmi Panitia
-              </label>
-              <p className="text-[11px] text-[#3F544A] leading-relaxed">
-                Gunakan format nomor aktif Indonesia (contoh: 62812... atau
-                0812...). Pengaturan juga dapat dikirim melalui parameter URL{' '}
-                <code className="text-[#0C3B28] font-medium">?wa=628...</code>{' '}
-                atau variabel{' '}
-                <code className="text-[#0C3B28] font-medium">
-                  VITE_RSVP_WHATSAPP_NUMBER
-                </code>
-                .
-              </p>
-              <div className="flex items-center gap-2">
-                <input
-                  id="wa-config"
-                  type="tel"
-                  inputMode="numeric"
-                  value={configDraft}
-                  onChange={(e) => setConfigDraft(e.target.value)}
-                  placeholder="Contoh: 6281234567890"
-                  className="flex-1 min-h-[40px] px-3 py-2 rounded-lg border border-[#0C3B28]/25 text-sm text-[#13261E] focus:outline-none focus:ring-2 focus:ring-[#C5A04E]"
-                />
-                <button
-                  type="button"
-                  onClick={handleSaveConfig}
-                  className="min-h-[40px] px-4 py-2 rounded-lg bg-[#0C3B28] text-white text-xs font-semibold hover:bg-[#14543A] transition-colors whitespace-nowrap cursor-pointer"
-                >
-                  Simpan
-                </button>
-              </div>
-              {configNotice && (
-                <p className="text-xs text-[#9C7830] font-medium">
-                  {configNotice}
-                </p>
-              )}
-            </div>
-          )}
         </div>
       </div>
     </OrnamentFrame>
