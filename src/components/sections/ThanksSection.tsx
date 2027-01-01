@@ -18,7 +18,7 @@ interface ThanksSectionProps {
 
 export function ThanksSection({ onNavigate }: ThanksSectionProps) {
   return (
-    <OrnamentFrame pageKey="thanks" showHeaderLogo={false}>
+    <OrnamentFrame pageKey="thanks">
       <div className="max-w-2xl mx-auto text-center flex flex-col items-center">
 
         <p className="anim-rise-1 text-[10.5px] font-semibold tracking-[0.22em] text-[#9C7830] mt-0.5">

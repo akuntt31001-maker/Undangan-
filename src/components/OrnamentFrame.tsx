@@ -1,10 +1,9 @@
 import React from 'react';
-import { ASSETS, EVENT_INFO, FRAMES, ORNAMENTS } from '../config/invitationConfig';
+import { ASSETS, FRAMES, ORNAMENTS } from '../config/invitationConfig';
 
 interface OrnamentFrameProps {
   children: React.ReactNode;
   pageKey: string;
-  showHeaderLogo?: boolean;
   isOpening?: boolean;
   className?: string;
 }
@@ -85,7 +84,6 @@ export function OfficialLogo({
 export function OrnamentFrame({
   children,
   pageKey,
-  showHeaderLogo = true,
   isOpening = false,
   className = '',
 }: OrnamentFrameProps) {
@@ -146,19 +144,6 @@ export function OrnamentFrame({
             : 'pb-[86px] sm:pb-[108px] md:pb-[122px]'
         }`}
       >
-        {showHeaderLogo && (
-          <div className="mb-3 sm:mb-4 flex items-center justify-center gap-2.5 anim-logo">
-            <OfficialLogo size="sm" />
-            <div className="text-left leading-tight">
-              <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.1em] text-[#9C7830]">
-                {EVENT_INFO.organizerTop}
-              </p>
-              <p className="font-display text-sm sm:text-base font-bold text-[#0C3B28]">
-                {EVENT_INFO.organizerBottom}
-              </p>
-            </div>
-          </div>
-        )}
         {children}
       </div>
     </section>

@@ -23,7 +23,6 @@ export function OpeningSection({
   return (
     <OrnamentFrame
       pageKey="opening"
-      showHeaderLogo={false}
       isOpening
     >
       <div className="flex flex-col items-center text-center py-0 sm:py-1">
