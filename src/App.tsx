@@ -148,7 +148,7 @@ export default function App() {
       />
 
       {/* Compact Main Centered White Invitation Sheet */}
-      <main className="flex-1 w-full max-w-full box-border px-3 sm:px-5 pt-14 sm:pt-16 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-24 flex items-start sm:items-center justify-center">
+      <main className="flex-none h-[1800px] w-[601px] box-border px-3 sm:px-5 pt-14 sm:pt-16 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-24 flex items-start sm:items-center justify-center">
         {renderSection()}
       </main>
 
